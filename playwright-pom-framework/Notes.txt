@@ -1,0 +1,27 @@
+Playwright Test Runner
+
+Imagine we have 100 test cases in our application.
+
+If we execute every test individually , it becomes difficult to manage.
+We need a mechanism to:
+
+1. Organize test cases
+2. Execute multiple tests
+3. Skip certain tests
+4. Run selected tests
+5. Execute setup and cleanup operations
+6. Retry failed tests
+7. Generate Reports
+
+
+1. test()
+2. test.describe()
+It is used to group related test cases into a logical test suite.
+
+3. test.only()
+
+It is used to execute only the selected test or test group during development
+
+4. test.skip()
+
+5. test.fixme()
