@@ -25,3 +25,158 @@ It is used to execute only the selected test or test group during development
 4. test.skip()
 
 5. test.fixme()
+
+
+
+
+What are Fixtures in Playwright ?
+
+
+Imagine you are going to a shopping mall. Before you start shopping:
+
+1. You need to enter the mall.
+2. You need to get a shopping cart
+3. You need to select products
+4. You need to go to checkout counter.
+5. You need to complete the payment.
+
+Every time you visit the mal , you neer to certail things to be ready before shopping.
+
+Similarly , In automation testing , before executingthe test cases , we need somer predefined resources.
+
+For example:
+
+1. Browser
+2, Browser Context
+3. Page
+4. Login Sessions
+5. DataBase Connections
+6. API Request Context
+7. Test Data.
+
+These resources are provided and managed by Fixtures.
+
+
+
+
+Fixtures are reusable setup and teardown mechanisms in Playwrigh that provide the required resources
+and environment to test cases.
+
+import {test,expect} from '@Playwright/test';
+
+test('Verify Page title',async({page})=>{
+    await page.goto('https://www.google.com')
+    await expect(page).toHaveTitle(/Google/)
+})
+
+{page} Page Fixtures provides by Playwright.
+
+
+We did not create the browser or page manually. Playwright proides them automatically through fixtures.
+
+Why do we need Fixtures ?
+
+1. Code Reusability
+2. Maitainaibility
+3. Reusable setup
+4. Automati resource management
+5. Independent test execution
+6. Clean setup and teardown
+7. Better test architecture.
+
+
+
+Without Fixtures :
+
+test('Test Case 1',async()=>{
+
+    const browser = await chromium.launch();
+    const context = await  browser .newContext();
+    const page = await context.newPage();
+    await page.goto("http://www.google.com")
+    await browser.close()
+})
+
+
+With Fixtures:
+
+test('Test Case 1',async({page})=>{
+
+   await page.goto("http://www.google.com")
+})
+
+
+Types of Fixtures in Playwright :
+
+
+1. Built in Fixtures
+
+1. browser
+2. context
+3. page
+4. Request
+5. browserName
+6. Playwright
+
+2. Custom Fixtures
+
+Scenario : Every test case needs to open the application.
+
+Instead of writing page.goto() in every test , lets create a custom fixtures.
+
+Hooks :
+Hooks are special functions that allow us to execute common Code
+automatically at specific stages of test execution.
+
+For example , imagine we have 10 test cases for an e-commerce application.
+
+Before every test case, We need to :
+
+1. Open the application
+2. Navigate to the login page
+3. Perform some common setup
+4. Execute the test
+5. cleanup after execution if required
+
+Instead of writing the same code in every test case , we can use Playwright Hooks
+
+Hooks are predefined functions in Playwright That executes automatically before or after
+test cases or test suites.
+
+Types :
+
+1. beforeAll() - Executes once before all tests in a test group
+2. afterAll() - Executes once after all tests in a test group
+3. beforeEach() - Executes before every test case
+4. afterEach() - Executes after every test case.
+
+Understanding Hooks with a real time example:
+
+Consider an e-commerce application:
+
+We have thre test cases:
+1. Verify login page.
+2. Verify product page
+3. Verify add to cart functionality.
+
+
+beforeAll() - Runs once before the test group
+
+Inialize common test resources
+
+
+beforeEach() - Setup before Test
+Test Case 1 : Login Page
+
+afterEach()- Cleanup after test
+
+beforeEach() - Setup before Test
+Test Case 2 : Product Page
+
+afterEach()- Cleanup after test
+
+afterAll() - Runs once after the test group
+
+
+test.describe()
+
